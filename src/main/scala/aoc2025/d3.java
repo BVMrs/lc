@@ -11,10 +11,11 @@ public class d3 {
     String inputs = loadContents("3", "1", "2025");
     System.out.println(inputs);
     
-    inputs = "987654321111111\n" +
-        "811111111111119\n" +
-        "234234234234278\n" +
-        "818181911112111";
+//    inputs =
+//        "987654321111111\n" +
+//        "811111111111119\n" +
+//        "234234234234278\n";
+//        "818181911112111";
     
     Long ans_2s = Arrays.stream(inputs.split("\n")).map(d3::findLargestJoltage_2s).reduce(0L, Long::sum);;
     
@@ -22,53 +23,37 @@ public class d3 {
   }
   
   static long findLargestJoltage_2s(String number) {
-    // replace low numbers on the right with larger numbers on the left
-    long ans = -1L;
-    StringBuilder sb = new StringBuilder();
-    
-    Map<Character, List<Integer>> nums = new HashMap<>();
-    
-    for (int i = number.length() - 1; i >= 0; i--) {
-      if (sb.length() < 12) {
-        List<Integer> tmp = nums.getOrDefault(number.charAt(i), new ArrayList<>());
-        tmp.add(sb.length());
-
-        nums.put(number.charAt(i), tmp);
-        sb.append(number.charAt(i));
-      } else {
-
-        // lowest number
-        char lowestNumber = nums.keySet().stream().min(Character::compare).get();
-        int lowestNumberPosition = nums.get(lowestNumber).removeFirst();
-        if (nums.get(lowestNumber).isEmpty())
-          nums.remove(lowestNumber);
-        
-        // claude generated
-        for (List<Integer> positions : nums.values()) {
-          for (int j = 0; j < positions.size(); j++) {
-            if (positions.get(j) > lowestNumberPosition) {
-              positions.set(j, positions.get(j) - 1);
-            }
-          }
-        }
-        
-        sb.deleteCharAt(lowestNumberPosition);
-        
-        List<Integer> tmp = nums.getOrDefault(number.charAt(i), new ArrayList<>());
-        tmp.add(sb.length());
-        nums.put(number.charAt(i), tmp);
-        
-        sb.append(number.charAt(i));
-      }
-      
-      
-      ans = Math.max(Long.parseLong(new StringBuilder(sb).reverse().toString()), ans);
-      System.out.println("best combination:\t" + ans + "\t\t| number:\t" + number);
+    long ans = 0L;
+    char[] numberArr = number.toCharArray();
+    int[] numberArrInt = new int[number.length()];
+    for(int i = 0; i < number.length(); i++) {
+      numberArrInt[i] = numberArr[i] - '0';
     }
 
-    return ans;
+    StringBuilder sb = new StringBuilder();
+    int tmp = -1;
+    for (int i = 11; i >= 0; i--) {
+      tmp = largestIndex(numberArrInt, tmp + 1, number.length() - i);
+      sb.append(numberArr[tmp]);
+    }
 
+    ans = Long.parseLong(sb.toString());
+    System.out.println(ans);
+    return ans;
   }
-  
-//  170018169146777
+
+  static int largestIndex(int[] arr, int start, int end) {
+    int maxNumber = arr[start];
+    int maxIndex = start;
+
+    for (int i = start + 1; i < end; i++) {
+      if (arr[i] > maxNumber) {
+        maxNumber = arr[i];
+        maxIndex = i;
+      }
+//      System.out.println("i:\t" + i + "\t| maxNumber:\t" + maxNumber + " maxIndex:\t" + maxIndex);
+    }
+
+    return maxIndex;
+  }
 }
