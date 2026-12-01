@@ -1,0 +1,5 @@
+(executables
+ (names d1)
+ (libraries aoc-common core)
+ (flags (:standard -w -32))
+ (preprocess (pps ppx_jane)))
