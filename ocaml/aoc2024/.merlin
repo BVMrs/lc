@@ -1,0 +1,8 @@
+# structure of my awesome project
+S src
+S src/foo
+S src/bar
+
+B _build/src
+B _build/src/foo
+B _build/src/bar

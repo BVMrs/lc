@@ -1,8 +1,6 @@
 package nc150.lists;
 
-import java.util.Arrays;
-
-public class p0002_141_linked_list_cycle {
+public class p0002_0141_linked_list_cycle {
   
   public static void main(String[] args) {
     ListNode head1 = new ListNode(3);

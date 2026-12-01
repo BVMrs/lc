@@ -1,9 +1,6 @@
 package nc150.lists;
 
-import java.util.Arrays;
-import java.util.List;
-
-public class p0001_021_merge_two_sorted_lists {
+public class p0001_0021_merge_two_sorted_lists {
   public static void main(String[] args) {
     // list1: 1 -> 3 -> 5
     ListNode head1 = new ListNode(1);
